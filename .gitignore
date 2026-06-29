@@ -1,0 +1,56 @@
+# ===== Dependencias =====
+node_modules/
+jspm_packages/
+
+# ===== Variables de entorno / secretos =====
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+
+# ===== Logs =====
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== Archivos de sistema operativo =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Editor / IDE =====
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# ===== Cache y builds =====
+dist/
+build/
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+coverage/
+.hintrc
+
+# ===== npm / yarn / pnpm =====
+.npm
+.yarn-integrity
+.pnpm-store/
+package-lock.json.bak
+
+# ===== Archivos temporales =====
+*.tmp
+*.bak
+*.orig
+
+# ===== Subidas o datos locales que no deben ir al repo =====
+uploads/
+tmp/
