@@ -38,7 +38,6 @@ build/
 .next/
 .nuxt/
 coverage/
-.hintrc
 
 # ===== npm / yarn / pnpm =====
 .npm
