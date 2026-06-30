@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRON FORGE</title>
+  <meta name="description" content="IRON FORGE - Entrena con propósito. Pesas, funcional, clases grupales y entrenadores certificados.">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#ff4d1c">
+  <meta name="msapplication-TileColor" content="#0a0a0b">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner container">
+      <a href="#inicio" class="navbar__logo" aria-label="IRON FORGE - inicio">
+        <span class="navbar__logo-mark">IF</span>
+        <span class="navbar__logo-text">IRON<strong>FORGE</strong></span>
+      </a>
+      <nav class="navbar__nav" id="navMenu" aria-label="Navegación principal">
+        <a href="#inicio" class="navbar__link">Inicio</a>
+        <a href="#instalaciones" class="navbar__link">Instalaciones</a>
+        <a href="#entrenadores" class="navbar__link">Entrenadores</a>
+        <a href="#planes" class="navbar__link">Planes</a>
+        <a href="#ubicacion" class="navbar__link">Ubicación</a>
+      </nav>
+      <button onclick="openWaModal('General')" class="btn btn--primary navbar__cta">Únete ahora</button>
+      <button class="navbar__burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1920&q=80" alt="" class="hero__img" fetchpriority="high">
+        <div class="hero__overlay"></div>
+      </div>
+      <div class="hero__content container">
+        <p class="eyebrow hero__eyebrow" data-aos>Toluca · Abierto todos los días</p>
+        <h1 class="hero__title" data-aos>
+          TU LÍMITE<br>
+          <span class="hero__title-accent">ES SOLO HOY</span>
+        </h1>
+        <p class="hero__subtitle" data-aos>
+          Pesas, funcional y clases grupales con entrenadores certificados.
+          Un espacio diseñado para que cada repetición cuente.
+        </p>
+        <div class="hero__actions" data-aos>
+          <button onclick="openWaModal('General')" class="btn btn--primary btn--lg">
+            Únete ahora <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+          <button onclick="openWaModal('Clase de prueba')" class="btn btn--ghost btn--lg">
+            Agenda tu clase de prueba
+          </button>
+        </div>
+        <dl class="hero__stats" data-aos>
+          <div class="hero__stat">
+            <dt class="hero__stat-value" data-count="1200">0</dt>
+            <dd class="hero__stat-label">Miembros activos</dd>
+          </div>
+          <div class="hero__stat">
+            <dt class="hero__stat-value" data-count="12">0</dt>
+            <dd class="hero__stat-label">Entrenadores certificados</dd>
+          </div>
+          <div class="hero__stat">
+            <dt class="hero__stat-value" data-count="8">0</dt>
+            <dd class="hero__stat-label">Años de trayectoria</dd>
+          </div>
+          <div class="hero__stat">
+            <dt class="hero__stat-value" data-count="24">0</dt>
+            <dd class="hero__stat-label">Horas / 7 días</dd>
+          </div>
+        </dl>
+      </div>
+      <a href="#instalaciones" class="hero__scroll-cue" aria-label="Bajar a instalaciones">
+        <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span>
+      </a>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="section__block" id="instalaciones">
+        <div class="container">
+          <p class="eyebrow" data-aos>Instalaciones</p>
+          <h2 class="section__title" data-aos>Cada zona, construida<br>para un propósito.</h2>
+          <p class="section__lead" data-aos>
+            +1,200 m² distribuidos en áreas especializadas, equipo de marca profesional
+            y mantenimiento constante.
+          </p>
+        </div>
+        <div class="gallery" data-aos>
+          <div class="gallery__track" id="galleryTrack">
+            <article class="gallery__card">
+              <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80" alt="Área de pesas libres y máquinas de fuerza" loading="lazy">
+              <div class="gallery__caption">
+                <span class="material-symbols-outlined" aria-hidden="true">fitness_center</span>
+                <h3>Área de pesas</h3>
+                <p>Peso libre, racks de potencia y máquinas selectorizadas.</p>
+              </div>
+            </article>
+            <article class="gallery__card">
+              <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=900&q=80" alt="Zona de cardio con caminadoras y bicicletas" loading="lazy">
+              <div class="gallery__caption">
+                <span class="material-symbols-outlined" aria-hidden="true">monitor_heart</span>
+                <h3>Zona cardio</h3>
+                <p>Caminadoras, bicicletas y remo con monitoreo de ritmo cardiaco.</p>
+              </div>
+            </article>
+            <article class="gallery__card">
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80" alt="Clase grupal de alta intensidad" loading="lazy">
+              <div class="gallery__caption">
+                <span class="material-symbols-outlined" aria-hidden="true">groups</span>
+                <h3>Clases grupales</h3>
+                <p>HIIT, spinning y entrenamiento funcional en grupo.</p>
+              </div>
+            </article>
+            <article class="gallery__card">
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=80" alt="Zona funcional con cuerdas y kettlebells" loading="lazy">
+              <div class="gallery__caption">
+                <span class="material-symbols-outlined" aria-hidden="true">sports_gymnastics</span>
+                <h3>Zona funcional</h3>
+                <p>Kettlebells, cuerdas, cajones de salto y TRX.</p>
+              </div>
+            </article>
+            <article class="gallery__card">
+              <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=900&q=80" alt="Piscina" loading="lazy">
+              <div class="gallery__caption">
+                <span class="material-symbols-outlined" aria-hidden="true">pool</span>
+                <h3>Piscina</h3>
+                <p>Piscina como zona de local.</p>
+              </div>
+            </article>
+          </div>
+          <div class="gallery__controls">
+            <button class="gallery__btn" id="galleryPrev" aria-label="Anterior"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <button class="gallery__btn" id="galleryNext" aria-label="Siguiente"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section__block section__block--alt" id="entrenadores">
+        <div class="container">
+          <p class="eyebrow" data-aos>Entrenadores</p>
+          <h2 class="section__title" data-aos>Guiados por gente<br>que ya hizo el camino.</h2>
+          <p class="section__lead" data-aos>
+            Cada entrenador está certificado y se especializa en un objetivo distinto,
+            para que tengas el acompañamiento correcto desde el día uno.
+          </p>
+          <div class="trainers-grid" data-aos>
+            <article class="trainer-card">
+              <div class="trainer-card__photo">
+                <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=500&q=80" alt="Entrenador Carlos Medina">
+              </div>
+              <div class="trainer-card__body">
+                <h3 class="trainer-card__name">Carlos Medina</h3>
+                <p class="trainer-card__role">Fuerza e hipertrofia</p>
+                <p class="trainer-card__bio">10 años formando atletas de powerlifting. Certificación NSCA-CSCS.</p>
+              </div>
+            </article>
+            <article class="trainer-card">
+              <div class="trainer-card__photo">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=80" alt="Entrenadora Daniela Ruiz">
+              </div>
+              <div class="trainer-card__body">
+                <h3 class="trainer-card__name">Daniela Ruiz</h3>
+                <p class="trainer-card__role">HIIT y acondicionamiento</p>
+                <p class="trainer-card__bio">Especialista en pérdida de grasa y resistencia metabólica. Certificación ACE.</p>
+              </div>
+            </article>
+            <article class="trainer-card">
+              <div class="trainer-card__photo">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=500&q=80" alt="Entrenador Luis Hernández">
+              </div>
+              <div class="trainer-card__body">
+                <h3 class="trainer-card__name">Luis Hernández</h3>
+                <p class="trainer-card__role">Movilidad y rehabilitación</p>
+                <p class="trainer-card__bio">Ex-fisioterapeuta deportivo. Enfoque en regreso seguro al entrenamiento.</p>
+              </div>
+            </article>
+            <article class="trainer-card">
+              <div class="trainer-card__photo">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=500&q=80" alt="Entrenadora Andrea Castillo">
+              </div>
+              <div class="trainer-card__body">
+                <h3 class="trainer-card__name">Andrea Castillo</h3>
+                <p class="trainer-card__role">Funcional y movilidad</p>
+                <p class="trainer-card__bio">Diseña rutinas funcionales para mejorar fuerza aplicada al día a día.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="section__block" id="planes">
+        <div class="container">
+          <p class="eyebrow" data-aos>Membresías</p>
+          <h2 class="section__title" data-aos>Elige tu compromiso,<br>no solo tu pago.</h2>
+          <p class="section__lead" data-aos>
+            Mientras más largo el plan, mayor el descuento. Todos incluyen acceso completo
+            a pesas, cardio y zona funcional.
+          </p>
+          <div class="plans-grid" data-aos>
+            <article class="plan-card">
+              <h3 class="plan-card__name">Mensual</h3>
+              <p class="plan-card__desc">Ideal para probar el ritmo del gym sin compromiso largo.</p>
+              <p class="plan-card__price"><span class="plan-card__currency">$</span>549<span class="plan-card__period">/mes</span></p>
+              <ul class="plan-card__features">
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Acceso a pesas y cardio</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> 2 clases grupales / semana</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Evaluación física inicial</li>
+                <li class="plan-card__feature--off"><span class="material-symbols-outlined" aria-hidden="true">close</span> Plan nutricional</li>
+              </ul>
+              <button onclick="openWaModal('Plan Mensual')" class="btn btn--outline plan-card__cta">Elegir plan</button>
+            </article>
+            <article class="plan-card plan-card--featured">
+              <span class="plan-card__badge">Más elegido</span>
+              <h3 class="plan-card__name">Semestral</h3>
+              <p class="plan-card__desc">El equilibrio perfecto entre ahorro y flexibilidad.</p>
+              <p class="plan-card__price"><span class="plan-card__currency">$</span>449<span class="plan-card__period">/mes</span></p>
+              <p class="plan-card__discount">Ahorras 18% vs. plan mensual</p>
+              <ul class="plan-card__features">
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Acceso ilimitado a todas las áreas</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Clases grupales ilimitadas</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> 1 sesión con entrenador / mes</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Plan nutricional básico</li>
+              </ul>
+              <button onclick="openWaModal('Plan Semestral')" class="btn btn--primary plan-card__cta">Elegir plan</button>
+            </article>
+            <article class="plan-card">
+              <h3 class="plan-card__name">Anual</h3>
+              <p class="plan-card__desc">Máximo ahorro para quien ya hizo del gym un hábito.</p>
+              <p class="plan-card__price"><span class="plan-card__currency">$</span>379<span class="plan-card__period">/mes</span></p>
+              <p class="plan-card__discount">Ahorras 31% vs. plan mensual</p>
+              <ul class="plan-card__features">
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Acceso ilimitado a todas las áreas</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Clases grupales ilimitadas</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> 2 sesiones con entrenador / mes</li>
+                <li><span class="material-symbols-outlined" aria-hidden="true">check</span> Plan nutricional completo</li>
+              </ul>
+              <button onclick="openWaModal('Plan Anual')" class="btn btn--outline plan-card__cta">Elegir plan</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="ubicacion">
+      <div class="container">
+        <div class="ubicacion-header" data-aos>
+          <h2 class="section__title">Nuestra Ubicación</h2>
+          <p class="section__lead">Instalaciones modernas y de fácil acceso, diseñadas para tu comodidad y seguridad.</p>
+        </div>
+        <div class="location-grid" data-aos>
+          <div class="location-map">
+            <iframe
+              title="Mapa de ubicación de IRON FORGE"
+              src="https://www.google.com/maps?q=Toluca,Mexico&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="location-cards">
+            <div class="location-card">
+              <span class="material-symbols-outlined location-card__icon" aria-hidden="true">location_on</span>
+              <div class="location-card__body">
+                <h3>Dirección</h3>
+                <p>Av. Paseo Tollocan 1234, Col. Centro<br>Toluca de Lerdo, Estado de México, C.P. 50000</p>
+              </div>
+            </div>
+            <div class="location-card">
+              <span class="material-symbols-outlined location-card__icon" aria-hidden="true">schedule</span>
+              <div class="location-card__body">
+                <h3>Horario de Atención</h3>
+                <p>Lun - Vie: 05:00 - 23:00<br>Sáb: 07:00 - 21:00<br>DOMINGO: 08:00 - 15:00</p>
+              </div>
+            </div>
+            <div class="location-card">
+              <span class="material-symbols-outlined location-card__icon" aria-hidden="true">call</span>
+              <div class="location-card__body">
+                <h3>Contacto</h3>
+                <p>Tel: +52 722 123 4567<br>Email: contacto@ironforge.mx</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer__brand">
+            <span class="navbar__logo-text">IRON<strong>FORGE</strong></span>
+          </div>
+          <p class="footer-desc">Gimnasio especializado en entrenamiento integral. Comprometidos con tu rendimiento y la calidad de vida de nuestros miembros.</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="#" aria-label="WhatsApp">
+               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 0C5.383 0 0 5.383 0 12.031c0 2.128.552 4.195 1.602 6.02L.027 24l6.102-1.597A11.968 11.968 0 0012.031 24c6.647 0 12.03-5.383 12.03-12.031S18.678 0 12.031 0zM17.51 16.924c-.23.652-1.332 1.25-1.83 1.306-.47.054-1.077.106-3.414-.863-2.868-1.189-4.71-4.11-4.85-4.298-.142-.19-1.157-1.543-1.157-2.946 0-1.403.73-2.096.99-2.385.259-.289.566-.362.753-.362.19 0 .378.001.544.008.175.01.411-.067.643.493.235.568.752 1.838.822 1.98.07.142.116.309.023.498-.093.19-.141.308-.282.474-.141.166-.3.355-.427.474-.141.142-.292.298-.13.57.16.273.716 1.18 1.536 1.912 1.056.942 1.944 1.233 2.227 1.376.282.142.449.12.617-.07.168-.19.728-.846.922-1.137.193-.29.387-.243.645-.147.26.096 1.64.773 1.921.915.282.143.471.214.54.333.07.119.07.69-.16 1.343z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Servicios</h3>
+          <ul class="footer-nav">
+            <li><a href="#instalaciones">Área de pesas</a></li>
+            <li><a href="#instalaciones">Zona funcional</a></li>
+            <li><a href="#instalaciones">Clases Grupales</a></li>
+            <li><a href="#instalaciones">Piscina</a></li>
+            <li><a href="#entrenadores">Entrenadores</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Navegación</h3>
+          <ul class="footer-nav">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#instalaciones">Instalaciones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#planes">Planes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contacto</h3>
+          <ul class="footer-nav">
+            <li><span class="material-symbols-outlined">location_on</span> Toluca, México</li>
+            <li><span class="material-symbols-outlined">call</span> +52 722 123 4567</li>
+            <li><span class="material-symbols-outlined">mail</span> contacto@ironforge.mx</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="waModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeModalBtn">×</span>
+      <h3 class="modal-title">Completa tu información</h3>
+      <form id="waForm" class="contact-form">
+        <div class="form-field">
+          <label for="waName">Nombre completo</label>
+          <input type="text" id="waName" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-field">
+          <label for="waPhone">Número de teléfono</label>
+          <input type="tel" id="waPhone" placeholder="Solo números (ej: 7221234567)" pattern="[0-9]+" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+        </div>
+        <div class="form-field">
+          <label for="waEmail">Correo electrónico</label>
+          <input type="email" id="waEmail" placeholder="tu@correo.com" required>
+        </div>
+        <div class="form-field">
+          <label for="waPlan">Plan o Servicio de Interés</label>
+          <input type="text" id="waPlan" readonly>
+        </div>
+        <div class="form-field">
+          <label for="waMessage">Mensaje adicional (Opcional)</label>
+          <textarea id="waMessage" rows="2" placeholder="¿Tienes alguna duda específica?"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary contact-form__submit" style="width: 100%;">
+          Enviar por WhatsApp <span class="material-symbols-outlined" aria-hidden="true" style="margin-left:8px;">send</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
