@@ -110,10 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const phone = document.getElementById('waPhone').value.trim();
       const email = document.getElementById('waEmail').value.trim();
       const plan = document.getElementById('waPlan').value.trim();
+      const coach = document.getElementById('waCoach').value.trim();
       const message = document.getElementById('waMessage').value.trim();
       const targetPhone = "527221234567";
       
       let waMessage = `Hola, mi nombre es ${name}.\nTeléfono: ${phone}\nCorreo: ${email}\nMe interesa el: ${plan}.`;
+      
+      if (coach) {
+        waMessage += `\nEntrenador de interés: ${coach}.`;
+      }
       
       if (message) {
         waMessage += `\n\nMensaje adicional: ${message}`;
