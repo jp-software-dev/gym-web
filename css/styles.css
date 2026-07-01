@@ -406,7 +406,7 @@ textarea:focus-visible {
 
 .gallery__card {
   position: relative;
-  flex: 0 0 78%;
+  flex: 0 0 100%;
   scroll-snap-align: start;
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -450,6 +450,7 @@ textarea:focus-visible {
 
 .gallery__controls {
   display: flex;
+  justify-content: center;
   gap: 10px;
   padding: 0 20px;
 }
@@ -936,7 +937,7 @@ textarea:focus-visible {
   text-transform: uppercase;
   color: var(--text-mid);
 }
-.form-field input, .form-field textarea {
+.form-field input, .form-field textarea, .form-field select {
   background: var(--bg-base);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
@@ -945,7 +946,7 @@ textarea:focus-visible {
   font-size: 15px;
   resize: vertical;
 }
-.form-field input:focus, .form-field textarea:focus { border-color: var(--accent); outline: none; }
+.form-field input:focus, .form-field textarea:focus, .form-field select:focus { border-color: var(--accent); outline: none; }
 
 [data-aos] {
   opacity: 0;
