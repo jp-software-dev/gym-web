@@ -29,7 +29,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const statValues = document.querySelectorAll('.hero__stat-value');
+  window.addEventListener('scroll', () => {
+    if (navMenu.classList.contains('is-open')) {
+      navMenu.classList.remove('is-open');
+      burgerBtn.setAttribute('aria-expanded', 'false');
+      burgerBtn.setAttribute('aria-label', 'Abrir menú');
+    }
+  });
+
+  const statValues = document.querySelectorAll('[data-count]');
   const animateCount = (el) => {
     const target = parseInt(el.getAttribute('data-count'), 10) || 0;
     const duration = 1400;
@@ -88,7 +96,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const waForm = document.getElementById('waForm');
 
   window.openWaModal = function(planName) {
-    document.getElementById('waPlan').value = planName;
+    const planSelect = document.getElementById('waPlan');
+    
+    if (['Mensual', 'Semestral', 'Anual'].includes(planName)) {
+      planSelect.value = planName;
+    } else {
+      planSelect.value = '';
+    }
+
     waModal.classList.add('is-open');
   };
 
@@ -112,9 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const plan = document.getElementById('waPlan').value.trim();
       const coach = document.getElementById('waCoach').value.trim();
       const message = document.getElementById('waMessage').value.trim();
-      const targetPhone = "527221234567";
       
-      let waMessage = `Hola, mi nombre es ${name}.\nTeléfono: ${phone}\nCorreo: ${email}\nMe interesa el: ${plan}.`;
+      const targetPhone = "527298369274";
+      
+      let waMessage = `Hola, mi nombre es ${name}.\nTeléfono: ${phone}\nCorreo: ${email}\nMe interesa el plan: ${plan}.`;
       
       if (coach) {
         waMessage += `\nEntrenador de interés: ${coach}.`;
