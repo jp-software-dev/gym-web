@@ -19,7 +19,8 @@
         "ignore": [
           "iframe[referrerpolicy=no-referrer-when-downgrade]",
           "img[fetchpriority]",
-          "meta[name=theme-color]"
+          "meta[name=theme-color]",
+          "video[playsinline]"
         ]
       }
     ],
@@ -29,6 +30,7 @@
       {
         "link-name": "off"
       }
-    ]
+    ],
+    "disown-opener": "off"
   }
 }
