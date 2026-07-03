@@ -81,12 +81,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryNext = document.getElementById('galleryNext');
 
   if (galleryTrack && galleryPrev && galleryNext) {
+    let isScrolling = false; // Variable para evitar el spam de clics
+
     const scrollByCard = (direction) => {
+      if (isScrolling) return; // Si ya se está moviendo, ignorar clics adicionales
+      isScrolling = true;
+      setTimeout(() => isScrolling = false, 500); // Liberar después de 500ms
+
       const card = galleryTrack.querySelector('.gallery__card');
       if (!card) return;
-      const cardWidth = card.getBoundingClientRect().width + 20;
-      galleryTrack.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+      
+      const trackStyle = window.getComputedStyle(galleryTrack);
+      const gap = parseFloat(trackStyle.gap) || 0;
+      
+      // Multiplicar por 0.8 asegura que pase el umbral para el "snap" 
+      // pero elimina la inercia excesiva que causaba el salto doble.
+      const scrollAmount = (card.getBoundingClientRect().width + gap) * 0.8;
+      
+      galleryTrack.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
     };
+
     galleryPrev.addEventListener('click', () => scrollByCard(-1));
     galleryNext.addEventListener('click', () => scrollByCard(1));
   }

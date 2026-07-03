@@ -360,7 +360,6 @@ select:focus-visible {
   gap: 14px;
 }
 
-/* Glassmorphism Column */
 .hero__stats-col {
   display: flex;
   flex-direction: column;
@@ -401,7 +400,7 @@ select:focus-visible {
 .glass-stat__value {
   font-family: var(--font-display);
   font-size: 28px;
-  color: var(--accent); /* REGRESADO AL NARANJA ORIGINAL */
+  color: var(--accent); 
   line-height: 1;
 }
 
@@ -722,12 +721,11 @@ select:focus-visible {
 
 .location-cards { display: flex; flex-direction: column; gap: 20px; }
 
-/* --- DISEÑO CORREGIDO A COLORES ORIGINALES --- */
 .location-card {
   display: flex;
   align-items: center;
   gap: 20px;
-  background: var(--bg-raised); /* REGRESADO AL GRIS OSCURO */
+  background: var(--bg-raised); 
   border: 1px solid var(--border-soft);
   border-radius: 16px;
   padding: 24px;
@@ -736,20 +734,20 @@ select:focus-visible {
 }
 .location-card:hover {
   transform: translateY(-2px);
-  background: var(--bg-raised-2); /* REGRESADO AL GRIS OSCURO 2 */
+  background: var(--bg-raised-2); 
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
 .location-card__icon {
   font-size: 26px;
-  color: var(--accent); /* REGRESADO AL NARANJA ORIGINAL */
+  color: var(--accent); 
   flex-shrink: 0;
   width: 54px;
   height: 54px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--accent-soft); /* REGRESADO AL NARANJA TRANSLUCIDO */
+  background: var(--accent-soft); 
   border-radius: 12px;
 }
 
@@ -758,11 +756,11 @@ select:focus-visible {
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 700;
-  color: var(--text-hi); /* REGRESADO AL TEXTO CLARO */
+  color: var(--text-hi); 
   margin-bottom: 4px;
 }
 .location-card__body p {
-  color: var(--text-mid); /* REGRESADO AL TEXTO MEDIO */
+  color: var(--text-mid); 
   font-size: 14.5px;
   line-height: 1.6;
 }
@@ -944,4 +942,115 @@ select:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   [data-aos] { opacity: 1; transform: none; transition: none; }
+}
+
+/* =========================================================
+   CORRECCIONES EXCLUSIVAS PARA VISTA MÓVIL (< 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+
+  /* 1. Corrección de Zoom y Navegación Táctil */
+  a, button, input, textarea, select, .gallery__btn, .gallery__card, [role="button"] {
+    touch-action: manipulation !important;
+  }
+  
+  .gallery__btn:hover {
+    background: transparent;
+    border-color: var(--border-strong);
+  }
+  .gallery__btn:active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  /* 2. Botones de Hero (Únete ahora / Apóyate) al 100% de ancho */
+  .hero__actions {
+    display: flex;
+    flex-direction: column; 
+    width: 100%;
+    gap: 16px;
+  }
+  
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center; 
+  }
+
+  /* 3. Centrado y Diseño de Contenedores de Estadísticas */
+  .hero__stats-col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto; 
+  }
+
+  .hero__stats-col .glass-stat:last-child {
+    display: none !important;
+  }
+
+  .hero__stats-col .glass-stat:first-child {
+    grid-column: 1 / -1;
+    border-radius: 100px !important; 
+  }
+
+  .glass-stat {
+    display: flex;
+    flex-direction: column-reverse; 
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 12px;
+    text-align: center;
+    height: 100%;
+    border-radius: 40px !important; 
+  }
+
+  .glass-stat__value {
+    font-size: 38px;
+    line-height: 1;
+  }
+  
+  .glass-stat__label {
+    font-size: 11px;
+    text-align: center;
+  }
+
+  /* 4. Ajuste del Carrusel en "INSTALACIONES" */
+  .gallery-container {
+    padding: 0 !important; 
+  }
+
+  .gallery__track {
+    padding: 8px 12.5vw 24px 12.5vw !important;
+    gap: 15vw; 
+    scroll-snap-type: x mandatory;
+  }
+
+  .gallery__card {
+    flex: 0 0 75vw !important; 
+    max-width: 75vw;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: center;
+    scroll-snap-stop: always; 
+  }
+  
+  /* 5. Armonía Visual en Títulos de Sección (NUEVO) */
+  /* Estandariza los tamaños para que "Membresías", "Entrenadores" e "Instalaciones" se vean idénticos */
+  .section__title {
+    font-size: 34px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 16px !important;
+  }
+  .section__lead {
+    font-size: 15px !important;
+    margin-bottom: 36px !important;
+    max-width: 100% !important;
+  }
+  .eyebrow {
+    font-size: 12px !important;
+    margin-bottom: 10px !important;
+  }
 }
