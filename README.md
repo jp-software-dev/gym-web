@@ -28,4 +28,4 @@ To explore or run this landing page locally:
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/jp-software-dev/gym-web.git](https://github.com/jp-software-dev/gym-web.git)
+   git clone https://github.com/jp-software-dev/gym-web.git
