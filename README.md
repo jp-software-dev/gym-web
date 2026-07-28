@@ -1,30 +1,31 @@
-# Iron Forge Gym
+# Iron Forge - Fitness Center Landing Page
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E)
-![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white)
+![Essential Architecture](https://img.shields.io/badge/Tier-Essential_Architecture-success?style=for-the-badge)
 
-This repository serves as the frontend architecture for the Iron Forge Gym landing page. It is a modern, responsive website built with vanilla web technologies that showcases training facilities, coaches, and membership plans, featuring an interactive horizontal gallery and a direct WhatsApp contact routing system.
+This repository contains the frontend architecture for **Iron Forge**, a modern and conversion-focused landing page designed for a local fitness center. Built under the **Essential Architecture** framework, this single-page application is engineered to maximize lead generation, showcase facilities, and close memberships directly through mobile messaging.
 
-## Features
+## ✨ Core Features & Architecture
 
-* **WhatsApp Contact Routing:** A secure modal form that captures user inquiries and selected membership plans, routing them directly through the WhatsApp API for immediate customer service.
-* **Dynamic UI Architecture:** Interactive scroll-snap gallery and custom scroll-triggered micro-animations utilizing the Intersection Observer API for a lightweight, performant experience.
-* **Form Validation:** Implementation of strict input validation (restricting phone fields to numbers only and enforcing email patterns) to ensure high-quality lead generation.
-* **Responsive Design:** Mobile-first styling utilizing CSS Grid, Flexbox, and native CSS custom variables to ensure a consistent and highly performant UI/UX across all devices.
+* **High-Conversion CTA System:** Features an interactive, multi-step membership selection form that securely routes user data and plan preferences directly into the WhatsApp Business API for immediate closing.
+* **Essential Single-Page Flow:** Streamlined navigation mapping key conversion zones: Home, Facilities, Trainers, Membership Plans, Location, and Contact, ensuring a frictionless user journey.
+* **Immersive Visual Identity:** A bold, high-contrast dark theme engineered to project strength, motivation, and discipline, perfectly aligned with the fitness industry standard.
+* **Dynamic Content Display:** JavaScript-powered interactive UI components for smooth image sliders, plan toggles, and trainer profile cards.
+* **100% Responsive & Local-Optimized:** Mobile-first layout designed for users on the go, featuring an embedded interactive map to drive physical foot traffic to the gym's location.
 
-## Technologies Used
+## 🛠 Technologies Used
 
-* **Core Architecture:** Vanilla JavaScript & Node.js/Express (Development Server)
-* **Languages:** HTML5, CSS3, JavaScript
-* **UI/UX:** Google Material Symbols, Custom CSS Animations
-* **Focus:** Lightweight performance, responsive layout without heavy external frameworks, and clean corporate UI design.
+* **Frontend Structure:** Semantic HTML5
+* **Styling & Layout:** Advanced CSS3 (Flexbox, CSS Grid, Custom Properties/Variables)
+* **Interactive Logic:** Vanilla JavaScript (ES6+) for form handling and DOM manipulation
+* **Integrations:** Embedded Google Maps API, WhatsApp Business routing link generation.
 
-## Installation & Setup
+## 🚀 Installation & Setup
 
-Follow these steps to deploy the development server locally. Ensure you have Node.js installed.
+To explore or run this landing page locally:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/jp-software-dev/gym-web.git
+   git clone [https://github.com/jp-software-dev/gym-web.git](https://github.com/jp-software-dev/gym-web.git)
