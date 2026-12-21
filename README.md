@@ -6,6 +6,8 @@
 ![Node.js](https://img.shields.io/badge/node.js-%23339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 
+**Live demo:** <https://gym-web-iron-forge.vercel.app>
+
 Single-page website for **Iron Forge**, a fitness center. It presents the gym's facilities, trainers, membership plans and location, and turns visitors into leads by sending their sign-up request straight to the gym's WhatsApp.
 
 The site is written in plain HTML, CSS and JavaScript — no framework and no build step. A small Express server is included for running it locally, and it deploys to Vercel as a static site.
