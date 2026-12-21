@@ -82,6 +82,13 @@ Because the site is static, you can also just open `index.html` in a browser or 
 - **Plans, trainers and facilities:** edit their cards directly in `index.html`. If you rename a plan or trainer, update the matching `<option>` in the modal form too.
 - **Map:** replace the `src` of the Google Maps `<iframe>` in the *Ubicación* section.
 
+## Branches
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Default branch and production. |
+| `development` | Day-to-day work; merge into `main` to publish. |
+
 ## Deployment
 
 The project deploys to Vercel with no configuration besides `vercel.json`. `.vercelignore` keeps `server.js` and the Node files out of the deployment, so Vercel serves the site as plain static files.
