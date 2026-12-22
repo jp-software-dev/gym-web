@@ -125,6 +125,12 @@ document.addEventListener('DOMContentLoaded', () => {
     waModal.classList.remove('is-open');
   });
 
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      waModal.classList.remove('is-open');
+    }
+  });
+
   window.addEventListener('click', (e) => {
     if (e.target === waModal) {
       waModal.classList.remove('is-open');
