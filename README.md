@@ -1,4 +1,4 @@
-# Iron Forge — Página de aterrizaje para gimnasio
+# Iron Forge — Gym Landing Page
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
@@ -6,65 +6,65 @@
 ![Node.js](https://img.shields.io/badge/node.js-%23339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 
-**Demo en vivo:** <https://gym-web-iron-forge.vercel.app>
+**Live demo:** <https://gym-web-iron-forge.vercel.app>
 
-Sitio de una sola página para **Iron Forge**, un centro de acondicionamiento físico. Presenta las instalaciones, entrenadores, planes de membresía y ubicación, y convierte a las visitas en prospectos enviando su solicitud de inscripción directo al WhatsApp del gimnasio.
+Single-page website for **Iron Forge**, a fitness center. It presents the facilities, trainers, membership plans and location, and turns visitors into leads by sending their sign-up request straight to the gym's WhatsApp.
 
-El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de compilación. Incluye un pequeño servidor Express para ejecutarlo en local y se despliega en Vercel como sitio estático.
+The site is written in plain HTML, CSS and JavaScript, with no framework and no build step. It includes a small Express server to run it locally and is deployed on Vercel as a static site.
 
-## Secciones
+## Sections
 
-| Sección | Qué muestra |
+| Section | What it shows |
 | --- | --- |
-| **Inicio** | Video de fondo en bucle, titular, botones de acción y cuatro cifras animadas (miembros, entrenadores, años, horas). |
-| **Instalaciones** | Carrusel horizontal de 7 áreas: pesas, cardio, clases grupales, zona funcional, alberca, área de alimentos y vestidores. |
-| **Entrenadores** | Tarjetas de 4 entrenadores certificados con su especialidad y biografía. |
-| **Planes** | 3 membresías: mensual ($549/mes), semestral ($449/mes, destacada) y anual ($379/mes), con lo que incluye cada una. |
-| **Ubicación** | Mapa de Google incrustado, dirección, horarios y contacto. |
-| **Contacto** (pie) | Información de la marca, redes sociales, navegación rápida y datos de contacto. |
+| **Home** | Looping background video, headline, call-to-action buttons and four animated stats (members, trainers, years, hours). |
+| **Facilities** | Horizontal carousel of 7 areas: weights, cardio, group classes, functional zone, pool, food area and locker rooms. |
+| **Trainers** | Cards for 4 certified trainers with their specialty and bio. |
+| **Plans** | 3 memberships: monthly ($549/month), semiannual ($449/month, highlighted) and annual ($379/month), with what each one includes. |
+| **Location** | Embedded Google map, address, opening hours and contact details. |
+| **Contact** (footer) | Brand information, social networks, quick navigation and contact details. |
 
-## Funciones
+## Features
 
-- **Formulario de prospectos por WhatsApp:** cada botón «Únete ahora» o «Elegir plan» abre un formulario en ventana (nombre, teléfono, correo, plan, entrenador preferido y mensaje). El plan elegido aparece preseleccionado y al enviar los datos se arma un mensaje que se abre en WhatsApp con un enlace `wa.me`. No requiere backend ni base de datos.
-- **Barra de navegación fija:** se vuelve sólida y con desenfoque cuando la portada sale de la vista (`IntersectionObserver`).
-- **Menú móvil:** botón hamburguesa con estados `aria-expanded` / `aria-label` correctos; se cierra al elegir un enlace o desplazarse.
-- **Contadores animados:** las cifras suben con una curva de salida suave la primera vez que entran en pantalla.
-- **Aparición al desplazarse:** los elementos con `data-aos` aparecen gradualmente mediante un observador propio y ligero, sin bibliotecas externas.
-- **Carrusel táctil:** pista con *scroll-snap* nativo que se desliza en móvil o se mueve con botones en escritorio.
-- **Diseño adaptable pensado primero para móvil:** puntos de quiebre en 640, 720, 768, 900 y 1024 px.
-- **Detalles de accesibilidad:** secciones semánticas, controles etiquetados, texto `alt` en imágenes y soporte completo de `prefers-reduced-motion`.
-- **Identidad visual oscura:** paleta casi negra con acento naranja (`#FF4D1C`), tipografía Anton para títulos e Inter para texto, definidas como propiedades personalizadas de CSS.
+- **WhatsApp lead form:** every "Join now" or "Choose plan" button opens a modal form (name, phone, email, plan, preferred trainer and message). The chosen plan comes preselected, and on submit a message is built and opened in WhatsApp through a `wa.me` link. No backend or database required.
+- **Fixed navigation bar:** it turns solid with a blur once the hero leaves the viewport (`IntersectionObserver`).
+- **Mobile menu:** hamburger button with correct `aria-expanded` / `aria-label` states; it closes when a link is chosen or the page is scrolled.
+- **Animated counters:** the numbers count up with a smooth ease-out the first time they enter the viewport.
+- **Reveal on scroll:** elements with `data-aos` fade in through a lightweight in-house observer, with no external libraries.
+- **Touch carousel:** native *scroll-snap* track that swipes on mobile and moves with buttons on desktop.
+- **Mobile-first responsive design:** breakpoints at 640, 720, 768, 900 and 1024 px.
+- **Accessibility details:** semantic sections, labeled controls, `alt` text on images and full `prefers-reduced-motion` support.
+- **Dark visual identity:** near-black palette with an orange accent (`#FF4D1C`), Anton for headings and Inter for body text, all defined as CSS custom properties.
 
-## Tecnologías
+## Tech stack
 
-| Capa | Herramientas |
+| Layer | Tools |
 | --- | --- |
-| Marcado | HTML5 semántico |
-| Estilos | CSS3: propiedades personalizadas, Flexbox, Grid, scroll-snap, `backdrop-filter` |
-| Lógica | JavaScript puro (ES6+), `IntersectionObserver`, `requestAnimationFrame` |
-| Fuentes e iconos | Google Fonts (Anton, Inter) y Material Symbols |
-| Servidor local | Node.js + Express 5 |
-| Alojamiento | Vercel (estático) |
+| Markup | Semantic HTML5 |
+| Styles | CSS3: custom properties, Flexbox, Grid, scroll-snap, `backdrop-filter` |
+| Logic | Vanilla JavaScript (ES6+), `IntersectionObserver`, `requestAnimationFrame` |
+| Fonts and icons | Google Fonts (Anton, Inter) and Material Symbols |
+| Local server | Node.js + Express 5 |
+| Hosting | Vercel (static) |
 
-## Estructura del proyecto
+## Project structure
 
 ```
 gym-web/
-├── index.html        # Toda la página: secciones, ventana y pie
+├── index.html        # The whole page: sections, modal and footer
 ├── css/
-│   └── styles.css    # Variables de diseño, disposición, componentes y puntos de quiebre
+│   └── styles.css    # Design tokens, layout, components and breakpoints
 ├── js/
-│   └── main.js       # Navegación, menú, contadores, apariciones, carrusel y formulario
+│   └── main.js       # Navigation, menu, counters, reveals, carousel and form
 ├── public/
 │   └── favicon.ico
-├── server.js         # Servidor Express para desarrollo local
-├── vercel.json       # Reescritura del favicon en Vercel
+├── server.js         # Express server for local development
+├── vercel.json       # Favicon rewrite on Vercel
 └── package.json
 ```
 
-## Ejecutarlo en local
+## Run it locally
 
-Requisitos: [Node.js](https://nodejs.org/) 18 o superior.
+Requirements: [Node.js](https://nodejs.org/) 18 or later.
 
 ```bash
 git clone https://github.com/jp-software-dev/gym-web.git
@@ -73,24 +73,24 @@ npm install
 npm start
 ```
 
-Después abre <http://localhost:3000>. Puedes cambiar el puerto con la variable de entorno `PORT`.
+Then open <http://localhost:3000>. You can change the port with the `PORT` environment variable.
 
-Como el sitio es estático, también puedes abrir `index.html` en el navegador o servir la carpeta con cualquier servidor estático.
+Since the site is static, you can also open `index.html` in the browser or serve the folder with any static server.
 
-## Personalización
+## Customization
 
-- **Número de WhatsApp:** cambia `targetPhone` en `js/main.js` y el enlace de WhatsApp del pie en `index.html`.
-- **Colores y fuentes:** edita las variables del bloque `:root` al inicio de `css/styles.css`.
-- **Planes, entrenadores e instalaciones:** edita sus tarjetas directamente en `index.html`. Si renombras un plan o entrenador, actualiza también su `<option>` en el formulario.
-- **Mapa:** reemplaza el `src` del `<iframe>` de Google Maps en la sección *Ubicación*.
+- **WhatsApp number:** change `targetPhone` in `js/main.js` and the WhatsApp link in the footer of `index.html`.
+- **Colors and fonts:** edit the variables in the `:root` block at the top of `css/styles.css`.
+- **Plans, trainers and facilities:** edit their cards directly in `index.html`. If you rename a plan or a trainer, update its `<option>` in the form as well.
+- **Map:** replace the `src` of the Google Maps `<iframe>` in the *Location* section.
 
-## Ramas
+## Branches
 
-| Rama | Propósito |
+| Branch | Purpose |
 | --- | --- |
-| `main` | Rama principal y producción. |
-| `development` | Trabajo diario; se integra a `main` para publicar. |
+| `main` | Main branch and production. |
+| `development` | Day-to-day work; merged into `main` to publish. |
 
-## Despliegue
+## Deployment
 
-El proyecto se despliega en Vercel sin más configuración que `vercel.json`. `.vercelignore` deja fuera `server.js` y los archivos de Node, así que Vercel sirve el sitio como archivos estáticos.
+The project is deployed on Vercel with no configuration beyond `vercel.json`. `.vercelignore` leaves out `server.js` and the Node files, so Vercel serves the site as static files.
