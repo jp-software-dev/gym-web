@@ -6,8 +6,6 @@
 ![Node.js](https://img.shields.io/badge/node.js-%23339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 
-**Demo en vivo:** <https://gym-web-iron-forge.vercel.app>
-
 Sitio de una sola página para **Iron Forge**, un centro de acondicionamiento físico. Presenta las instalaciones, entrenadores, planes de membresía y ubicación, y convierte a las visitas en prospectos enviando su solicitud de inscripción directo al WhatsApp del gimnasio.
 
 El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de compilación. Incluye un pequeño servidor Express para ejecutarlo en local y se despliega en Vercel como sitio estático.
