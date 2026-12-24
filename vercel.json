@@ -4,5 +4,8 @@
       "source": "/favicon.ico",
       "destination": "/public/favicon.ico"
     }
-  ]
+  ],
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "."
 }
