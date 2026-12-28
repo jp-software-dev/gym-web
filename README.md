@@ -94,7 +94,7 @@ Como el sitio es estático, también puedes abrir `index.html` en el navegador o
 
 ## Personalización
 
-- **Número de WhatsApp:** cambia `targetPhone` en `js/main.js` y los enlaces de WhatsApp del botón flotante y del pie en `index.html`.
+- **Número de WhatsApp:** cambia `targetPhone` en `js/main.js` y el enlace del botón flotante en cada página.
 - **Recursos del recorrido:** la fotografía, el video y las imágenes de las tarjetas se cargan desde una CDN externa; sus direcciones están al inicio de `js/reel.js`. Para producción real conviene alojarlos en tu propio servidor.
 - **Colores y fuentes:** edita las variables del bloque `:root` al inicio de `css/styles.css`.
 - **Planes, entrenadores y zonas:** edita sus tarjetas en la página correspondiente. Si renombras un plan o entrenador, actualiza también su `<option>` del formulario.
