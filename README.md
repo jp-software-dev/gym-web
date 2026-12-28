@@ -6,41 +6,54 @@
 ![Node.js](https://img.shields.io/badge/node.js-%23339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 
-Sitio de una sola página para **Iron Forge**, un centro de acondicionamiento físico. Presenta las instalaciones, entrenadores, planes de membresía y ubicación, y convierte a las visitas en prospectos enviando su solicitud de inscripción directo al WhatsApp del gimnasio.
+Sitio de varias páginas para **Iron Forge**, un centro de acondicionamiento físico. Presenta las zonas, los entrenadores, las membresías y la ubicación, y convierte a las visitas en prospectos enviando su solicitud de inscripción directo al WhatsApp del gimnasio.
 
 El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de compilación. Incluye un pequeño servidor Express para ejecutarlo en local y se despliega en Vercel como sitio estático.
 
-## Secciones
+## Novedades: recorrido 3D
 
-| Sección | Qué muestra |
+- **Portada cinematográfica controlada por el scroll:** al desplazarte recorres el gimnasio; los letreros, la tarjeta de la zona de fuerza y las tres membresías aparecen en el espacio, y al subir todo se reproduce al revés.
+- **Nueva identidad visual** en tonos madera y cobre, con Montserrat y Outfit alojadas en el propio sitio.
+- **Botón flotante de WhatsApp** de 70 px (60 px en teléfono) con doble latido, onda verde y la nube «¿Hablamos?» al pasar el mouse o enfocarlo con el teclado.
+- **Redes sociales** en el pie, con enlaces a los perfiles de Facebook, Instagram y TikTok de Vanguard DevSec.
+- **Sitio por páginas:** barra con flechas y submenús, una foto de portada en cada página y transición suave en los navegadores compatibles; en tableta y teléfono hay menú hamburguesa.
+- **Ajustes para teléfono:** planes apilados en vertical y tarjetas más grandes en horizontal.
+
+## Páginas
+
+| Página | Qué muestra |
 | --- | --- |
-| **Inicio** | Video de fondo en bucle, titular, botones de acción y cuatro cifras animadas (miembros, entrenadores, años, horas). |
-| **Instalaciones** | Carrusel horizontal de 7 áreas: pesas, cardio, clases grupales, zona funcional, alberca, área de alimentos y vestidores. |
-| **Entrenadores** | Tarjetas de 4 entrenadores certificados con su especialidad y biografía. |
-| **Planes** | 3 membresías: mensual ($549/mes), semestral ($449/mes, destacada) y anual ($379/mes), con lo que incluye cada una. |
-| **Ubicación** | Mapa de Google incrustado, dirección, horarios y contacto. |
-| **Contacto** (pie) | Información de la marca, redes sociales, navegación rápida y datos de contacto. |
+| `index.html` | Recorrido 3D con el scroll, cuatro cifras animadas y accesos al resto del sitio. |
+| `entrenamiento.html` | Área de pesas, zona funcional y clases grupales. |
+| `zonas.html` | Cardio, piscina, área de comida y lockers. |
+| `coaches.html` | 4 entrenadores certificados con su especialidad y biografía. |
+| `membresias.html` | Planes mensual ($549/mes), semestral ($449/mes, destacado) y anual ($379/mes). |
+| `visitanos.html` | Mapa de Google, dirección, horarios y contacto. |
 
 ## Funciones
 
 - **Formulario de prospectos por WhatsApp:** cada botón «Únete ahora» o «Elegir plan» abre un formulario en ventana (nombre, teléfono, correo, plan, entrenador preferido y mensaje). El plan elegido aparece preseleccionado y al enviar los datos se arma un mensaje que se abre en WhatsApp con un enlace `wa.me`. No requiere backend ni base de datos.
-- **Barra de navegación fija:** se vuelve sólida y con desenfoque cuando la portada sale de la vista (`IntersectionObserver`).
-- **Menú móvil:** botón hamburguesa con estados `aria-expanded` / `aria-label` correctos; se cierra al elegir un enlace o desplazarse.
+- **Recorrido con el scroll:** `js/reel.js` descompone el video con `WebCodecs` en un *Web Worker* y lo dibuja cuadro por cuadro en un `<canvas>`. Si el navegador no lo admite, o está activo el ahorro de datos, se muestra una fotografía fija y el resto funciona igual.
+- **Barra de navegación fija:** marca la página actual; en la portada empieza transparente y se vuelve sólida al terminar el recorrido.
+- **Menú móvil:** botón hamburguesa con estados `aria-expanded` / `aria-label` correctos.
 - **Contadores animados:** las cifras suben con una curva de salida suave la primera vez que entran en pantalla.
-- **Aparición al desplazarse:** los elementos con `data-aos` aparecen gradualmente mediante un observador propio y ligero, sin bibliotecas externas.
-- **Carrusel táctil:** pista con *scroll-snap* nativo que se desliza en móvil o se mueve con botones en escritorio.
-- **Diseño adaptable pensado primero para móvil:** puntos de quiebre en 640, 720, 768, 900 y 1024 px.
+- **Diseño adaptable:** ajustado para escritorio, tableta y teléfono, en vertical y horizontal.
 - **Detalles de accesibilidad:** secciones semánticas, controles etiquetados, texto `alt` en imágenes y soporte completo de `prefers-reduced-motion`.
-- **Identidad visual oscura:** paleta casi negra con acento naranja (`#FF4D1C`), tipografía Anton para títulos e Inter para texto, definidas como propiedades personalizadas de CSS.
+- **Identidad visual cálida:** fondo café oscuro con acento durazno (`#E8B48A`), definida con propiedades personalizadas de CSS.
+
+## Imágenes
+
+Las fotografías de las páginas provienen de [Unsplash](https://unsplash.com/license) (licencia gratuita, también para uso comercial) y se cargan desde `images.unsplash.com`. La fotografía, el video y las imágenes de las membresías del recorrido 3D vienen del material de la guía de diseño y **no** están cubiertos por esa licencia.
 
 ## Tecnologías
 
 | Capa | Herramientas |
 | --- | --- |
 | Marcado | HTML5 semántico |
-| Estilos | CSS3: propiedades personalizadas, Flexbox, Grid, scroll-snap, `backdrop-filter` |
-| Lógica | JavaScript puro (ES6+), `IntersectionObserver`, `requestAnimationFrame` |
-| Fuentes e iconos | Google Fonts (Anton, Inter) y Material Symbols |
+| Estilos | CSS3: propiedades personalizadas, Flexbox, Grid, View Transitions |
+| Lógica | JavaScript puro (ES6+), `WebCodecs`, Web Workers, `IntersectionObserver`, `requestAnimationFrame` |
+| Fuentes e iconos | Montserrat y Outfit (locales), Material Symbols (Google Fonts) |
+| Video | [mp4box.js](https://github.com/gpac/mp4box.js) 0.5.2 desde jsDelivr |
 | Servidor local | Node.js + Express 5 |
 | Alojamiento | Vercel (estático) |
 
@@ -48,13 +61,17 @@ El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de
 
 ```
 gym-web/
-├── index.html        # Toda la página: secciones, ventana y pie
+├── index.html          # Portada
+├── entrenamiento.html  # y zonas, coaches, membresias, visitanos
 ├── css/
-│   └── styles.css    # Variables de diseño, disposición, componentes y puntos de quiebre
+│   ├── styles.css    # Variables de diseño, componentes y secciones
+│   └── reel.css      # Recorrido 3D, barra superior y WhatsApp flotante
 ├── js/
-│   └── main.js       # Navegación, menú, contadores, apariciones, carrusel y formulario
+│   ├── main.js       # Menú, contadores y formulario
+│   └── reel.js       # Animación ligada al scroll
 ├── public/
-│   └── favicon.ico
+│   ├── favicon.ico
+│   └── fonts/        # Montserrat y Outfit
 ├── server.js         # Servidor Express para desarrollo local
 ├── vercel.json       # Reescritura del favicon en Vercel
 └── package.json
@@ -77,10 +94,12 @@ Como el sitio es estático, también puedes abrir `index.html` en el navegador o
 
 ## Personalización
 
-- **Número de WhatsApp:** cambia `targetPhone` en `js/main.js` y el enlace de WhatsApp del pie en `index.html`.
+- **Número de WhatsApp:** cambia `targetPhone` en `js/main.js` y los enlaces de WhatsApp del botón flotante y del pie en `index.html`.
+- **Recursos del recorrido:** la fotografía, el video y las imágenes de las tarjetas se cargan desde una CDN externa; sus direcciones están al inicio de `js/reel.js`. Para producción real conviene alojarlos en tu propio servidor.
 - **Colores y fuentes:** edita las variables del bloque `:root` al inicio de `css/styles.css`.
-- **Planes, entrenadores e instalaciones:** edita sus tarjetas directamente en `index.html`. Si renombras un plan o entrenador, actualiza también su `<option>` en el formulario.
-- **Mapa:** reemplaza el `src` del `<iframe>` de Google Maps en la sección *Ubicación*.
+- **Planes, entrenadores y zonas:** edita sus tarjetas en la página correspondiente. Si renombras un plan o entrenador, actualiza también su `<option>` del formulario.
+- **Barra, pie, formulario y botón de WhatsApp:** se repiten en las seis páginas; un cambio en ellos debe hacerse en todas.
+- **Mapa:** reemplaza el `src` del `<iframe>` de Google Maps en `visitanos.html`.
 
 ## Ramas
 
