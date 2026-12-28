@@ -1,41 +1,35 @@
 document.addEventListener('DOMContentLoaded', () => {
 
   const navbar = document.getElementById('navbar');
-  const heroSection = document.getElementById('inicio');
+  const track = document.getElementById('track');
+  // En la portada se vuelve sólida al terminar el recorrido; en las demás, al pasar la foto superior
+  const solidNav = () => {
+    const limit = track ? track.offsetHeight - window.innerHeight * 0.5 : 40;
+    navbar.classList.toggle('is-solid', window.scrollY > limit);
+  };
+  window.addEventListener('scroll', solidNav, { passive: true });
+  solidNav();
 
-  if (navbar && heroSection) {
-    const navObserver = new IntersectionObserver((entries) => {
-      navbar.classList.toggle('is-scrolled', !entries[0].isIntersecting);
-    }, {
-      threshold: 0.9
-    });
-    navObserver.observe(heroSection);
-  }
+  document.querySelectorAll('main img').forEach((img) => {
+    if (img.complete) return;
+    img.classList.add('cargando');
+    const show = () => img.classList.remove('cargando');
+    img.addEventListener('load', show, { once: true });
+    img.addEventListener('error', show, { once: true });
+  });
 
   const burgerBtn = document.getElementById('burgerBtn');
   const navMenu = document.getElementById('navMenu');
-
-  burgerBtn.addEventListener('click', () => {
-    const isOpen = navMenu.classList.toggle('is-open');
-    burgerBtn.setAttribute('aria-expanded', String(isOpen));
-    burgerBtn.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-  });
-
+  const setMenu = (open) => {
+    navMenu.classList.toggle('is-open', open);
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    burgerBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+  burgerBtn.addEventListener('click', () => setMenu(!navMenu.classList.contains('is-open')));
   navMenu.addEventListener('click', (e) => {
-    if (e.target.classList.contains('navbar__link')) {
-      navMenu.classList.remove('is-open');
-      burgerBtn.setAttribute('aria-expanded', 'false');
-      burgerBtn.setAttribute('aria-label', 'Abrir menú');
-    }
+    if (e.target.closest('a')) setMenu(false);
   });
-
-  window.addEventListener('scroll', () => {
-    if (navMenu.classList.contains('is-open')) {
-      navMenu.classList.remove('is-open');
-      burgerBtn.setAttribute('aria-expanded', 'false');
-      burgerBtn.setAttribute('aria-label', 'Abrir menú');
-    }
-  });
+  window.addEventListener('scroll', () => setMenu(false), { passive: true });
 
   const statValues = document.querySelectorAll('[data-count]');
   const animateCount = (el) => {
@@ -63,48 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
     statValues.forEach((el) => statsObserver.observe(el));
   }
 
-  const revealTargets = document.querySelectorAll('[data-aos]');
-  if (revealTargets.length) {
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    revealTargets.forEach((el) => revealObserver.observe(el));
-  }
-
-  const galleryTrack = document.getElementById('galleryTrack');
-  const galleryPrev = document.getElementById('galleryPrev');
-  const galleryNext = document.getElementById('galleryNext');
-
-  if (galleryTrack && galleryPrev && galleryNext) {
-    let isScrolling = false; // Variable para evitar el spam de clics
-
-    const scrollByCard = (direction) => {
-      if (isScrolling) return; // Si ya se está moviendo, ignorar clics adicionales
-      isScrolling = true;
-      setTimeout(() => isScrolling = false, 500); // Liberar después de 500ms
-
-      const card = galleryTrack.querySelector('.gallery__card');
-      if (!card) return;
-      
-      const trackStyle = window.getComputedStyle(galleryTrack);
-      const gap = parseFloat(trackStyle.gap) || 0;
-      
-      // Multiplicar por 0.8 asegura que pase el umbral para el "snap" 
-      // pero elimina la inercia excesiva que causaba el salto doble.
-      const scrollAmount = (card.getBoundingClientRect().width + gap) * 0.8;
-      
-      galleryTrack.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
-    };
-
-    galleryPrev.addEventListener('click', () => scrollByCard(-1));
-    galleryNext.addEventListener('click', () => scrollByCard(1));
-  }
-
   const waModal = document.getElementById('waModal');
   const closeModalBtn = document.getElementById('closeModalBtn');
   const waForm = document.getElementById('waForm');
@@ -120,6 +72,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     waModal.classList.add('is-open');
   };
+
+  // Cualquier elemento con data-plan abre el formulario
+  document.querySelectorAll('[data-plan]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.openWaModal(el.dataset.plan);
+    });
+  });
+
+  const phoneInput = document.getElementById('waPhone');
+  phoneInput.addEventListener('input', () => {
+    phoneInput.value = phoneInput.value.replace(/[^0-9]/g, '');
+  });
 
   closeModalBtn.addEventListener('click', () => {
     waModal.classList.remove('is-open');
@@ -161,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       
       const waUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(waMessage)}`;
-      window.open(waUrl, '_blank');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
       waModal.classList.remove('is-open');
       waForm.reset();
     });
