@@ -20,14 +20,14 @@ El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de
 <tr><td width="50%" valign="top"><img src="docs/membresias.jpg" alt="Membresías" width="100%"><br><sub>Membresías</sub></td><td width="50%" valign="top"><img src="docs/visitanos.jpg" alt="Visítanos" width="100%"><br><sub>Visítanos</sub></td></tr>
 </table>
 
-**Redes enlazadas en el pie:** [Facebook](https://www.facebook.com/profile.php?id=61591900231802) · [Instagram](https://www.instagram.com/vanguard.devsec) · [TikTok](https://www.tiktok.com/@vanguarddevsec) · [YouTube](https://www.youtube.com/@vanguarddevsec) · [LinkedIn](https://www.linkedin.com/in/vanguarddevsec), de Vanguard DevSec. El botón flotante abre su WhatsApp.
+**Redes enlazadas en el pie:** [LinkedIn](https://www.linkedin.com/in/vanguarddevsec) · [Facebook](https://www.facebook.com/profile.php?id=61591900231802) · [Instagram](https://www.instagram.com/vanguard.devsec) · [TikTok](https://www.tiktok.com/@vanguarddevsec) · [YouTube](https://www.youtube.com/@vanguarddevsec), de Vanguard DevSec. El botón flotante abre su WhatsApp.
 
 ## Novedades: recorrido 3D
 
 - **Portada cinematográfica controlada por el scroll:** al desplazarte recorres el gimnasio; los letreros, la tarjeta de la zona de fuerza y las tres membresías aparecen en el espacio, y al subir todo se reproduce al revés.
 - **Nueva identidad visual** en tonos madera y cobre, con Montserrat y Outfit alojadas en el propio sitio.
 - **Botón flotante de WhatsApp** de 70 px (60 px en teléfono) con doble latido, onda verde y la nube «¿Hablamos?» al pasar el mouse o enfocarlo con el teclado.
-- **Redes sociales** en el pie, con enlaces a los perfiles de Facebook, Instagram, TikTok, YouTube y LinkedIn de Vanguard DevSec.
+- **Redes sociales** en el pie, con enlaces a los perfiles de LinkedIn, Facebook, Instagram, TikTok y YouTube de Vanguard DevSec.
 - **Sitio por páginas:** barra con flechas y submenús, una foto de portada en cada página y transición suave en los navegadores compatibles; en tableta y teléfono hay menú hamburguesa.
 - **Ajustes para teléfono:** planes apilados en vertical y tarjetas más grandes en horizontal.
 
