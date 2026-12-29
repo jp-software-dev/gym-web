@@ -1,4 +1,11 @@
-# Iron Forge — Página de aterrizaje para gimnasio
+<div align="center">
+
+# 🏋 Iron Forge
+
+**Sitio web de varias páginas para un gimnasio, con un recorrido 3D controlado por el scroll.**
+HTML, CSS y JavaScript puros, sin framework ni paso de compilación.
+
+🌐 **Sitio en vivo:** [gym-web-blond-eta.vercel.app](https://gym-web-blond-eta.vercel.app)
 
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)
@@ -6,9 +13,9 @@
 ![Node.js](https://img.shields.io/badge/node.js-%23339933.svg?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white)
 
-Sitio de varias páginas para **Iron Forge**, un centro de acondicionamiento físico. Presenta las zonas, los entrenadores, las membresías y la ubicación, y convierte a las visitas en prospectos enviando su solicitud de inscripción directo al WhatsApp del gimnasio.
+</div>
 
-El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de compilación. Incluye un pequeño servidor Express para ejecutarlo en local y se despliega en Vercel como sitio estático.
+---
 
 ## Recorrido del sitio
 
@@ -20,18 +27,44 @@ El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de
 <tr><td width="50%" valign="top"><img src="docs/membresias.jpg" alt="Membresías" width="100%"><br><sub>Membresías</sub></td><td width="50%" valign="top"><img src="docs/visitanos.jpg" alt="Visítanos" width="100%"><br><sub>Visítanos</sub></td></tr>
 </table>
 
-**Redes enlazadas en el pie:** [LinkedIn](https://www.linkedin.com/in/vanguarddevsec) · [Facebook](https://www.facebook.com/profile.php?id=61591900231802) · [Instagram](https://www.instagram.com/vanguard.devsec) · [TikTok](https://www.tiktok.com/@vanguarddevsec) · [YouTube](https://www.youtube.com/@vanguarddevsec), de Vanguard DevSec. El botón flotante abre su WhatsApp.
+El pie enlaza a las redes sociales y el botón flotante abre WhatsApp.
 
-## Novedades: recorrido 3D
+## 📑 Contenido
+
+- [Descripción general](#-descripción-general)
+- [Novedades: recorrido 3D](#-novedades-recorrido-3d)
+- [Páginas](#-páginas)
+- [Funciones](#-funciones)
+- [Imágenes](#-imágenes)
+- [Tecnologías](#-tecnologías)
+- [Estructura del proyecto](#-estructura-del-proyecto)
+- [Ejecutarlo en local](#-ejecutarlo-en-local)
+- [Personalización](#-personalización)
+- [Ramas](#-ramas)
+- [Despliegue](#-despliegue)
+
+---
+
+## 📖 Descripción general
+
+Sitio de varias páginas para **Iron Forge**, un centro de acondicionamiento físico. Presenta las zonas, los entrenadores, las membresías y la ubicación, y convierte a las visitas en prospectos enviando su solicitud de inscripción directo al WhatsApp del gimnasio.
+
+El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de compilación. Incluye un pequeño servidor Express para ejecutarlo en local y se despliega en Vercel como sitio estático.
+
+---
+
+## 🎬 Novedades: recorrido 3D
 
 - **Portada cinematográfica controlada por el scroll:** al desplazarte recorres el gimnasio; los letreros, la tarjeta de la zona de fuerza y las tres membresías aparecen en el espacio, y al subir todo se reproduce al revés.
 - **Nueva identidad visual** en tonos madera y cobre, con Montserrat y Outfit alojadas en el propio sitio.
 - **Botón flotante de WhatsApp** de 70 px (60 px en teléfono) con doble latido, onda verde y la nube «¿Hablamos?» al pasar el mouse o enfocarlo con el teclado.
-- **Redes sociales** en el pie, con enlaces a los perfiles de LinkedIn, Facebook, Instagram, TikTok y YouTube de Vanguard DevSec.
+- **Redes sociales** en el pie, con enlaces a los perfiles de LinkedIn, Facebook, Instagram, TikTok y YouTube.
 - **Sitio por páginas:** barra con flechas y submenús, una foto de portada en cada página y transición suave en los navegadores compatibles; en tableta y teléfono hay menú hamburguesa.
 - **Ajustes para teléfono:** planes apilados en vertical y tarjetas más grandes en horizontal.
 
-## Páginas
+---
+
+## 🗂 Páginas
 
 | Página | Qué muestra |
 | --- | --- |
@@ -42,7 +75,9 @@ El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de
 | `membresias.html` | Planes mensual ($549/mes), semestral ($449/mes, destacado) y anual ($379/mes). |
 | `visitanos.html` | Mapa de Google, dirección, horarios y contacto. |
 
-## Funciones
+---
+
+## ✨ Funciones
 
 - **Formulario de prospectos por WhatsApp:** cada botón «Únete ahora» o «Elegir plan» abre un formulario en ventana (nombre, teléfono, correo, plan, entrenador preferido y mensaje). El plan elegido aparece preseleccionado y al enviar los datos se arma un mensaje que se abre en WhatsApp con un enlace `wa.me`. No requiere backend ni base de datos.
 - **Recorrido con el scroll:** `js/reel.js` descompone el video con `WebCodecs` en un *Web Worker* y lo dibuja cuadro por cuadro en un `<canvas>`. Si el navegador no lo admite, o está activo el ahorro de datos, se muestra una fotografía fija y el resto funciona igual.
@@ -53,11 +88,15 @@ El sitio está escrito en HTML, CSS y JavaScript puros, sin framework ni paso de
 - **Detalles de accesibilidad:** secciones semánticas, controles etiquetados, texto `alt` en imágenes y soporte completo de `prefers-reduced-motion`.
 - **Identidad visual cálida:** fondo café oscuro con acento durazno (`#E8B48A`), definida con propiedades personalizadas de CSS.
 
-## Imágenes
+---
+
+## 📷 Imágenes
 
 Las fotografías de las páginas provienen de [Unsplash](https://unsplash.com/license) (licencia gratuita, también para uso comercial) y se cargan desde `images.unsplash.com`. La fotografía, el video y las imágenes de las membresías del recorrido 3D vienen del material de la guía de diseño y **no** están cubiertos por esa licencia.
 
-## Tecnologías
+---
+
+## 🛠 Tecnologías
 
 | Capa | Herramientas |
 | --- | --- |
@@ -69,7 +108,9 @@ Las fotografías de las páginas provienen de [Unsplash](https://unsplash.com/li
 | Servidor local | Node.js + Express 5 |
 | Alojamiento | Vercel (estático) |
 
-## Estructura del proyecto
+---
+
+## 📁 Estructura del proyecto
 
 ```
 gym-web/
@@ -89,7 +130,9 @@ gym-web/
 └── package.json
 ```
 
-## Ejecutarlo en local
+---
+
+## 🚀 Ejecutarlo en local
 
 Requisitos: [Node.js](https://nodejs.org/) 18 o superior.
 
@@ -104,7 +147,9 @@ Después abre <http://localhost:3000>. Puedes cambiar el puerto con la variable 
 
 Como el sitio es estático, también puedes abrir `index.html` en el navegador o servir la carpeta con cualquier servidor estático.
 
-## Personalización
+---
+
+## 🎨 Personalización
 
 - **Número de WhatsApp:** cambia `targetPhone` en `js/main.js` y el enlace del botón flotante en cada página.
 - **Recursos del recorrido:** la fotografía, el video y las imágenes de las tarjetas se cargan desde una CDN externa; sus direcciones están al inicio de `js/reel.js`. Para producción real conviene alojarlos en tu propio servidor.
@@ -113,13 +158,17 @@ Como el sitio es estático, también puedes abrir `index.html` en el navegador o
 - **Barra, pie, formulario y botón de WhatsApp:** se repiten en las seis páginas; un cambio en ellos debe hacerse en todas.
 - **Mapa:** reemplaza el `src` del `<iframe>` de Google Maps en `visitanos.html`.
 
-## Ramas
+---
+
+## 🌐 Ramas
 
 | Rama | Propósito |
 | --- | --- |
 | `main` | Rama principal y producción. |
 | `development` | Trabajo diario; se integra a `main` para publicar. |
 
-## Despliegue
+---
+
+## 🚢 Despliegue
 
 El proyecto se despliega en Vercel sin más configuración que `vercel.json`. `.vercelignore` deja fuera `server.js` y los archivos de Node, así que Vercel sirve el sitio como archivos estáticos.
